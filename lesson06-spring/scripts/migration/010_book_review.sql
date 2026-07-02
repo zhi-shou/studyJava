@@ -1,0 +1,11 @@
+CREATE TABLE IF NOT EXISTS book_review (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  book_id BIGINT NOT NULL,
+  reader_id BIGINT NOT NULL,
+  rating TINYINT NOT NULL,
+  content VARCHAR(512),
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  UNIQUE KEY uk_book_reader (book_id, reader_id),
+  KEY idx_book_review_book_id (book_id)
+);

@@ -1,0 +1,76 @@
+package com.study.infrastructure.persistence;
+
+public class BorrowRecordViewDO {
+    private Long id;
+    private Long bookId;
+    private String title;
+    private String name;
+    private String borrowDate;
+    private String returnDate;
+    private Integer borrowDays;
+    private Boolean hasCover;
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public Long getBookId() {
+        return bookId;
+    }
+
+    public void setBookId(Long bookId) {
+        this.bookId = bookId;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getBorrowDate() {
+        return borrowDate;
+    }
+
+    public void setBorrowDate(String borrowDate) {
+        this.borrowDate = borrowDate;
+    }
+
+    public String getReturnDate() {
+        return returnDate;
+    }
+
+    public void setReturnDate(String returnDate) {
+        this.returnDate = returnDate;
+    }
+
+    public Integer getBorrowDays() {
+        return borrowDays;
+    }
+
+    public void setBorrowDays(Integer borrowDays) {
+        this.borrowDays = borrowDays;
+    }
+
+    public Boolean getHasCover() {
+        return hasCover;
+    }
+
+    public void setHasCover(Boolean hasCover) {
+        this.hasCover = hasCover;
+    }
+}

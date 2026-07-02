@@ -1,0 +1,13 @@
+# Maven 编译产物
+target/
+
+# 本地敏感配置（含数据库密码、JWT 密钥）
+src/main/resources/application-local.yml
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# macOS
+.DS_Store
