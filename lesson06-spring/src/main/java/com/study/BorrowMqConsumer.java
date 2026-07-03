@@ -6,7 +6,7 @@ import org.springframework.stereotype.Component;
 import lombok.extern.slf4j.Slf4j;
 import com.study.config.RabbitMqConfig;
 
-@Component
+// @Component  // 本期暂不启用 RabbitMQ
 @Slf4j
 public class BorrowMqConsumer {
     @RabbitListener(queues = RabbitMqConfig.BORROW_NOTIFY_QUEUE)

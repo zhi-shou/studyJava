@@ -7,8 +7,11 @@ import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import org.springframework.web.cors.CorsConfiguration;
 
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 
 @Configuration
 public class CorsConfig {
@@ -17,11 +20,12 @@ public class CorsConfig {
             @Value("${app.cors.allowed-origins:http://localhost:5173}") String allowedOrigins) {
         CorsConfiguration config = new CorsConfiguration();
 
-        List<String> origins = Arrays.stream(allowedOrigins.split(","))
+        Set<String> origins = new LinkedHashSet<>();
+        Arrays.stream(allowedOrigins.split(","))
                 .map(String::trim)
                 .filter(s -> !s.isEmpty())
-                .toList();
-        config.setAllowedOrigins(origins);
+                .forEach(origin -> origins.addAll(expandHttpPortVariants(origin)));
+        config.setAllowedOrigins(new ArrayList<>(origins));
 
         //允许的请求方法
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
@@ -38,5 +42,17 @@ public class CorsConfig {
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/**", config);
         return source;
+    }
+
+    /** 80 端口在浏览器 Origin 里常被省略，同时放行带/不带 :80 的写法 */
+    private static List<String> expandHttpPortVariants(String origin) {
+        List<String> variants = new ArrayList<>();
+        variants.add(origin);
+        if (origin.matches("https?://[^:/]+")) {
+            variants.add(origin + ":80");
+        } else if (origin.endsWith(":80")) {
+            variants.add(origin.substring(0, origin.length() - 3));
+        }
+        return variants;
     }
 }

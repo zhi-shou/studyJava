@@ -9,7 +9,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import org.apache.kafka.clients.producer.ProducerRecord;
 import lombok.extern.slf4j.Slf4j;
 
-@Service
+// @Service  // 本期暂不启用 Kafka
 @Slf4j
 public class BorrowKafkaProducer {
     private final KafkaTemplate<String, String> kafkaTemplate;

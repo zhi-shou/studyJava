@@ -12,7 +12,7 @@ import org.springframework.retry.annotation.Backoff;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.kafka.annotation.DltHandler;
 
-@Component
+// @Component  // 本期暂不启用 Kafka
 @Slf4j
 public class LibraryEventConsumer {
     private final ObjectMapper objectMapper;

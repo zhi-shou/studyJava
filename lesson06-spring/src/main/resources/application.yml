@@ -18,22 +18,26 @@ spring:
         port: 6379
   cache:
     type: redis
-  rabbitmq:
-    host: localhost
-    port: 5672
-    username: guest
-  kafka:
-    bootstrap-servers: localhost:9092
-    producer:
-      key-serializer: org.apache.kafka.common.serialization.StringSerializer
-      value-serializer: org.apache.kafka.common.serialization.StringSerializer
-      acks: "1"
-    consumer:
-      group-id: library-event-group
-      auto-offset-reset: earliest
-      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
-      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
-      enable-auto-commit: true
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.amqp.RabbitAutoConfiguration
+      - org.springframework.boot.autoconfigure.kafka.KafkaAutoConfiguration
+  # rabbitmq:  # 本期暂不启用 RabbitMQ
+  #   host: localhost
+  #   port: 5672
+  #   username: guest
+  # kafka:  # 本期暂不启用 Kafka
+  #   bootstrap-servers: localhost:9092
+  #   producer:
+  #     key-serializer: org.apache.kafka.common.serialization.StringSerializer
+  #     value-serializer: org.apache.kafka.common.serialization.StringSerializer
+  #     acks: "1"
+  #   consumer:
+  #     group-id: library-event-group
+  #     auto-offset-reset: earliest
+  #     key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+  #     value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+  #     enable-auto-commit: true
 
 mybatis:
   configuration:

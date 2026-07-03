@@ -8,7 +8,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.study.config.RabbitMqConfig;
 import lombok.extern.slf4j.Slf4j;
 
-@Service
+// @Service  // 本期暂不启用 RabbitMQ
 @Slf4j
 public class BorrowMqProducer {
     private final RabbitTemplate rabbitTemplate;

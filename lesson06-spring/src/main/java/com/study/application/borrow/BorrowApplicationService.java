@@ -10,8 +10,8 @@ import com.study.infrastructure.persistence.BorrowMapper;
 import com.study.application.book.BookService;
 import com.study.BorrowRecentService;
 import com.study.BookStatesService;
-import com.study.BorrowMqProducer;
-import com.study.BorrowKafkaProducer;
+// import com.study.BorrowMqProducer;
+// import com.study.BorrowKafkaProducer;
 import com.study.infrastructure.persistence.BorrowDO;
 import com.study.infrastructure.persistence.BorrowRecordViewDO;
 import com.study.BorrowRequest;
@@ -34,19 +34,17 @@ public class BorrowApplicationService {
     private final BookService bookService;
     private final BorrowRecentService borrowRecentService;
     private final BookStatesService bookStatesService;
-    private final BorrowMqProducer borrowMqProducer;
-    private final BorrowKafkaProducer borrowKafkaProducer;
+    // private final BorrowMqProducer borrowMqProducer;
+    // private final BorrowKafkaProducer borrowKafkaProducer;
     private final NotificationService notificationService;
     private final BorrowAssembler borrowAssembler;
     private final AuditLogService auditLogService;
 
-    public BorrowApplicationService(BorrowMapper borrowMapper, BookService bookService, BorrowRecentService borrowRecentService, BookStatesService bookStatesService, BorrowMqProducer borrowMqProducer, BorrowKafkaProducer borrowKafkaProducer, NotificationService notificationService, BorrowAssembler borrowAssembler, AuditLogService auditLogService) {
+    public BorrowApplicationService(BorrowMapper borrowMapper, BookService bookService, BorrowRecentService borrowRecentService, BookStatesService bookStatesService, NotificationService notificationService, BorrowAssembler borrowAssembler, AuditLogService auditLogService) {
         this.borrowMapper = borrowMapper;
         this.bookService = bookService;
         this.borrowRecentService = borrowRecentService;
         this.bookStatesService = bookStatesService;
-        this.borrowMqProducer = borrowMqProducer;
-        this.borrowKafkaProducer = borrowKafkaProducer;
         this.notificationService = notificationService;
         this.borrowAssembler = borrowAssembler;
         this.auditLogService = auditLogService;
@@ -79,9 +77,9 @@ public class BorrowApplicationService {
 
         String bookTitle = book.getTitle();
         bookStatesService.recordBorrow(borrow.getBookId(), borrow.getReaderId(), bookTitle);
-        borrowMqProducer.sendBorrowNotity(borrow.getBookId(), borrow.getReaderId());
+        // borrowMqProducer.sendBorrowNotity(borrow.getBookId(), borrow.getReaderId());
         notificationService.notifyBorrow(borrow.getBookId(), borrow.getReaderId());
-        borrowKafkaProducer.sendBorrowedEvent(borrow.getId(), borrow.getBookId(), borrow.getReaderId());
+        // borrowKafkaProducer.sendBorrowedEvent(borrow.getId(), borrow.getBookId(), borrow.getReaderId());
 
         return ApiResponse.success("借书成功：《" + bookTitle + "》，借阅 " + dto.getBorrowDays() + " 天");
     }
@@ -103,7 +101,7 @@ public class BorrowApplicationService {
         }
 
         bookService.increaseStock(meta.getBookId());
-        borrowKafkaProducer.sendReturnedEvent(dto.getBorrowId(), meta.getBookId(), meta.getReaderId());
+        // borrowKafkaProducer.sendReturnedEvent(dto.getBorrowId(), meta.getBookId(), meta.getReaderId());
         auditLogService.log(loginUser, "RETURN_BOOK", "BORROW", dto.getBorrowId(),
                 "还书 bookId=" + meta.getBookId());
         return ApiResponse.success("还书成功，借阅记录 id=" + dto.getBorrowId());

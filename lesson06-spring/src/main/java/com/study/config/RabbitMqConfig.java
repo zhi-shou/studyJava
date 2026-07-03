@@ -5,7 +5,7 @@ import org.springframework.context.annotation.Bean;
 
 import org.springframework.amqp.core.Queue;
 
-@Configuration
+// @Configuration  // 本期暂不启用 RabbitMQ
 public class RabbitMqConfig {
     public static final String BORROW_NOTIFY_QUEUE = "borrow.notify";
 

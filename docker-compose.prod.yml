@@ -16,11 +16,11 @@ services:
   redis:
     ports: !override []
 
-  rabbitmq:
-    ports: !override []
+  # rabbitmq:  # 本期暂不启用
+  #   ports: !override []
 
-  kafka:
-    ports: !override []
+  # kafka:  # 本期暂不启用
+  #   ports: !override []
 
   backend:
     ports: !override
